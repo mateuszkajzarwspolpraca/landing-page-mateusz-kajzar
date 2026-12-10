@@ -60,7 +60,7 @@ export default function JaworznoPage() {
       <SiteHeader links={navLinks} />
       <main className="flex-1">
         {/* Hero */}
-        <section className="px-4 pb-14 pt-8 sm:px-8 sm:pb-20 sm:pt-14">
+        <section data-track="Hero" className="px-4 pb-14 pt-8 sm:px-8 sm:pb-20 sm:pt-14">
           <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
             <div>
               <p className="text-sm font-black uppercase tracking-[0.22em] text-brand-light">Treningi personalne w Jaworznie</p>
@@ -93,7 +93,7 @@ export default function JaworznoPage() {
         </section>
 
         {/* Historia Mai */}
-        <Section tone="dark">
+        <Section tone="dark" track="Historia Mai">
           <SectionHeading eyebrow="Historia" title="Maja bała się sali pełnej ludzi." />
           <Prose className="mt-6">
             <p>
@@ -110,7 +110,7 @@ export default function JaworznoPage() {
         </Section>
 
         {/* Czego nie dostaniesz / co dostaniesz */}
-        <Section>
+        <Section track="Czego nie dostaniesz">
           <SectionHeading title="Czego nie dostaniesz. I co dostaniesz zamiast." />
           <div className="mt-8 grid gap-3">
             {contrast.map((row) => (
@@ -123,7 +123,7 @@ export default function JaworznoPage() {
         </Section>
 
         {/* Jak wygląda */}
-        <Section id="jak" tone="dark">
+        <Section id="jak" tone="dark" track="Jak wygląda trening">
           <SectionHeading
             eyebrow="Jak to wygląda"
             title="Od wiadomości do pierwszego treningu"
@@ -133,7 +133,7 @@ export default function JaworznoPage() {
         </Section>
 
         {/* Oferta */}
-        <Section id="oferta">
+        <Section id="oferta" track="Cena">
           <SectionHeading eyebrow="Cena" title="Treningi w Jaworznie" />
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             <PriceCard title="Pojedynczy trening" price="200 zł" priceNote="1 trening personalny" />
@@ -156,7 +156,7 @@ export default function JaworznoPage() {
         </Section>
 
         {/* Gdzie */}
-        <Section id="gdzie" tone="dark">
+        <Section id="gdzie" tone="dark" track="Gdzie">
           <SectionHeading eyebrow="Gdzie" title={GYM.name} />
           <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
             <p className="flex items-start gap-3 text-lg text-white/85">
@@ -179,7 +179,7 @@ export default function JaworznoPage() {
         </Section>
 
         {/* Opinie */}
-        <Section>
+        <Section track="Opinie">
           <SectionHeading
             eyebrow="Opinie"
             title="Co mówią podopieczni"
@@ -193,13 +193,13 @@ export default function JaworznoPage() {
         </Section>
 
         {/* FAQ */}
-        <Section id="faq" tone="dark">
+        <Section id="faq" tone="dark" track="FAQ">
           <SectionHeading eyebrow="FAQ" title="Masz pytania?" />
           <Faq items={faq} />
         </Section>
 
         {/* Ostatnie wezwanie */}
-        <Section>
+        <Section track="Ostatnie wezwanie">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-black leading-[1.1] sm:text-4xl">Pogadajmy, zanim cokolwiek zdecydujesz.</h2>
             <Prose className="mx-auto mt-6">

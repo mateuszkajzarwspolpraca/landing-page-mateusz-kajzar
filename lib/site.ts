@@ -35,11 +35,26 @@ export const GOOGLE_REVIEWS_URL =
 export const GOOGLE_RATING = { value: "5,0", count: 9 };
 
 /**
- * Identyfikator Google Analytics 4.
- * Gdzie go znaleźć: analytics.google.com → Administracja → Strumienie danych → strumień strony → Identyfikator pomiaru.
+ * Identyfikator strony w statystykach Umami (cloud.umami.is).
+ * Gdzie go znaleźć: Umami → Settings → Websites → dekomplikator.com → Edit → Website ID.
  * Pusty = statystyki wyłączone.
  */
-export const GA_MEASUREMENT_ID = "G-3E6P5NWJW9";
+export const UMAMI_WEBSITE_ID = "09c2eab2-02a9-4358-b580-6d8df3b23d45";
+
+/**
+ * Dane właściciela strony do regulaminu i polityki prywatności.
+ * Po założeniu działalności gospodarczej uzupełnij nip i regon oraz zmień `form` na opis firmy,
+ * np. "prowadzący działalność gospodarczą pod firmą Dekomplikator Mateusz Kajzar".
+ * Puste pole = ta informacja nie pokazuje się w dokumentach.
+ */
+export const LEGAL = {
+  name: "Mateusz Kajzar",
+  form: "prowadzący działalność nierejestrowaną",
+  /** Adres do korespondencji (ulica, kod, miasto). */
+  address: "",
+  nip: "",
+  regon: "",
+};
 
 /** Siłownia, w której odbywają się treningi stacjonarne (strona /jaworzno). */
 export const GYM = {

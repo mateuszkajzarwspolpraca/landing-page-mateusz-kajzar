@@ -13,13 +13,19 @@ type SectionProps = {
   className?: string;
   /** Kolor tła: "page" (zwykłe tło strony, bg-page) albo "dark" (odrobinę ciemniejsze, bg-surface-dark). Naprzemiennie oddzielają sekcje. */
   tone?: "page" | "dark";
+  /**
+   * Nazwa sekcji w statystykach Umami, np. "Historie". Gdy jest podana, wysyłamy zdarzenie,
+   * kiedy ktoś do tej sekcji dojdzie (components/site/SectionTracker.tsx). Bez nazwy sekcja nie jest liczona.
+   */
+  track?: string;
 };
 
 /** Sekcja na całą szerokość ekranu, z treścią wyśrodkowaną i ograniczoną do max-w-6xl. */
-export function Section({ id, children, className, tone = "page" }: SectionProps) {
+export function Section({ id, children, className, tone = "page", track }: SectionProps) {
   return (
     <section
       id={id}
+      data-track={track}
       className={cn(
         // scroll-mt-20: po kliknięciu w menu nagłówek nie chowa się pod przyklejonym paskiem u góry
         "scroll-mt-20 px-4 py-16 sm:px-8 sm:py-24",

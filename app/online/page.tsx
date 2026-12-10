@@ -8,6 +8,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Card, CheckList, GoogleRatingBadge, PriceCard, Steps } from "@/components/site/Cards";
 import { DmBlock } from "@/components/site/DmButton";
+import { FailureLoop } from "@/components/site/FailureLoop";
 import { Faq } from "@/components/site/Faq";
 import { FearCard, Highlight, PhaseCards, Roadmap, StoryCard } from "@/components/site/OnlineSections";
 import { ReviewWall } from "@/components/site/ReviewWall";
@@ -24,6 +25,7 @@ import {
   SHOW_PRICING,
   afterMessage,
   beliefs,
+  failureLoop,
   faq,
   fears,
   included,
@@ -72,21 +74,22 @@ export default function OnlinePage() {
       <SiteHeader links={navLinks} />
       <main className="flex-1">
         {/* 1. Hero */}
-        <section className="px-4 pb-14 pt-8 sm:px-8 sm:pb-20 sm:pt-14">
+        <section data-track="Hero" className="px-4 pb-14 pt-8 sm:px-8 sm:pb-20 sm:pt-14">
           <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
             <div>
               <p className="text-sm font-black uppercase tracking-[0.22em] text-brand-light">Prowadzenie online</p>
-              <h1 className="mt-4 text-[2.1rem] font-black leading-[1.12] sm:text-5xl sm:leading-[1.08] lg:text-[3.6rem]">
-                Regularny trening bez skrajnych diet i bez słuchania, że to <span className="text-brand-light">Twoja wina.</span>
+              {/* Nagłówek mówi najpierw o widzu (jego sytuacja), dopiero podtytuł o tym, co dostaje. */}
+              <h1 className="mt-4 text-[1.7rem] font-black leading-[1.15] sm:text-4xl sm:leading-[1.1] lg:text-[2.9rem]">
+                Pracujesz na pełen etat, masz na głowie dom i życie prywatne, a trening znowu{" "}
+                <span className="text-brand-light">odkładasz na jutro?</span>
               </h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
-                Pierwszy raz czy kolejne podejście, zaczynamy od podstaw. Zobacz, jak to robimy, nawet jeśli poprzednie
-                próby Ci nie wyszły.
+                Ułożę plan pod Twoje życie, a nie odwrotnie. Bez codziennych treningów i bez skomplikowanej diety, do której to Ty
+                musisz się dostosować.
               </p>
               <div className="mt-7">
                 <DmBlock source="online-hero" note={DM_NOTE_HERO} />
               </div>
-              <p className="mt-6 text-sm text-white/55">Prowadzenie z każdego miejsca w Polsce</p>
             </div>
             {/* Film VSL (pionowy, z YouTube). Wczytuje się dopiero po kliknięciu. */}
             <VideoEmbed
@@ -100,7 +103,7 @@ export default function OnlinePage() {
         </section>
 
         {/* 2. Historie */}
-        <Section id="historie" tone="dark">
+        <Section id="historie" tone="dark" track="Historie">
           <SectionHeading
             eyebrow="Historie"
             title="Zaczynali dokładnie tam, gdzie Ty teraz."
@@ -113,40 +116,51 @@ export default function OnlinePage() {
               ))}
             </SwipeCarousel>
           </div>
-          <p className="mt-6 text-sm text-white/50">Cztery historie, nie obietnica. Każdy zaczyna z innego miejsca i idzie swoim tempem.</p>
+          <p className="mt-6 text-sm text-white/50">Prawdziwe historie, nie obietnica. Każdy zaczyna z innego miejsca i idzie swoim tempem.</p>
         </Section>
 
         {/* 3. Znasz to? */}
-        <Section>
-          <SectionHeading title="Znasz to?" />
-          <Prose className="mt-6">
-            <p>
-              Osiem godzin przy biurku, plecy i szyja dają znać, a codzienne czynności sprawiają ból lub dyskomfort.
-            </p>
-            <p>
-              Próbowałeś/aś już sam/a, korzystałeś/aś z darmowych planów albo wykupiłeś/aś prowadzenie u innego trenera online,
-              ale cały czas coś nie wychodziło?
-            </p>
-            <p>
-              Rozpiska działała idealnie, dopóki faktycznie byłeś/aś w stanie się jej trzymać. Gdy tylko pojawiał się trudniejszy
-              okres w życiu, cele treningowe schodziły na dalszy plan. Aż w końcu sam/a przypiąłeś/przypięłaś sobie łatkę: „Ja to
-              się chyba do tego nie nadaję”.
-            </p>
-          </Prose>
-          <Highlight className="mt-8 max-w-2xl">
-            Nie masz problemu z dyscypliną. Masz problem z planem, który zakładał, że nic Ci się nie wydarzy.
-          </Highlight>
-          <Prose className="mt-8">
-            <p>
-              A jeśli dopiero zaczynasz, to też dobre miejsce. Większość moich podopiecznych zaczynała od podstaw. Ja też miałem
-              okresy, w których nic nie szło zgodnie z planem, dlatego układam go tak, żeby przetrwał gorszy tydzień, a nie tylko
-              ten idealny.
-            </p>
-          </Prose>
+        <Section track="Znasz to?">
+          {/*
+            Na telefonie jedno pod drugim: nagłówek i tekst → pętla → wyróżnienie i ostatni akapit.
+            Na komputerze dwie kolumny: cały tekst po lewej, pętla po prawej przez całą wysokość sekcji.
+          */}
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-8">
+            <div>
+              <SectionHeading title="Znasz to?" />
+              <Prose className="mt-6">
+                <p>
+                  Osiem godzin przy biurku, plecy i szyja dają znać, a codzienne czynności sprawiają ból lub dyskomfort.
+                </p>
+                <p>
+                  Próbowałeś/aś już sam/a, korzystałeś/aś z darmowych planów albo wykupiłeś/aś prowadzenie u innego trenera online,
+                  ale cały czas coś nie wychodziło?
+                </p>
+                <p>
+                  Rozpiska działała idealnie, dopóki faktycznie byłeś/aś w stanie się jej trzymać. Gdy tylko pojawiał się trudniejszy
+                  okres w życiu, cele treningowe schodziły na dalszy plan. Aż w końcu sam/a przypiąłeś/przypięłaś sobie łatkę: „Ja to
+                  się chyba do tego nie nadaję”.
+                </p>
+              </Prose>
+            </div>
+            <FailureLoop data={failureLoop} className="mx-auto lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:pt-3" />
+            <div>
+              <Highlight className="max-w-2xl">
+                Nie masz problemu z dyscypliną. Masz problem z planem, który zakładał, że nic Ci się nie wydarzy.
+              </Highlight>
+              <Prose className="mt-8">
+                <p>
+                  A jeśli dopiero zaczynasz, to też dobre miejsce. Większość moich podopiecznych zaczynała od podstaw. Ja też miałem
+                  okresy, w których nic nie szło zgodnie z planem, dlatego układam go tak, żeby przetrwał gorszy tydzień, a nie tylko
+                  ten idealny.
+                </p>
+              </Prose>
+            </div>
+          </div>
         </Section>
 
         {/* 4. Jak pracuję */}
-        <Section id="metoda" tone="dark">
+        <Section id="metoda" tone="dark" track="Jak pracuję">
           <SectionHeading
             eyebrow="Jak pracuję"
             title="Trening bez komplikowania"
@@ -171,7 +185,7 @@ export default function OnlinePage() {
         </Section>
 
         {/* 5. Czego nie dostaniesz */}
-        <Section>
+        <Section track="Czego nie dostaniesz">
           <SectionHeading
             title="Czego u mnie nie dostaniesz"
             intro={
@@ -191,7 +205,7 @@ export default function OnlinePage() {
         </Section>
 
         {/* 6. Wizja */}
-        <Section tone="dark">
+        <Section tone="dark" track="Wtorek za 3 miesiące">
           <SectionHeading title="Wyobraź sobie zwykły wtorek za trzy miesiące." />
           <Prose className="mt-6">
             <p>Kończysz pracę i wiesz, co dziś robisz na siłowni. Ciężar dobierasz bez zgadywania i bez szukania ćwiczeń w internecie.</p>
@@ -205,7 +219,7 @@ export default function OnlinePage() {
 
         {/* 7. Oferta (cennik). Ukryta, dopóki SHOW_PRICING w content.tsx = false. */}
         {SHOW_PRICING && (
-          <Section id="oferta">
+          <Section id="oferta" track="Cena">
             <SectionHeading
               eyebrow="Cena"
               title="Jedna współpraca, dwa sposoby płatności"
@@ -236,13 +250,13 @@ export default function OnlinePage() {
         )}
 
         {/* 8. Co się dzieje, gdy napiszesz */}
-        <Section tone={toneAfterPricing("dark")}>
+        <Section tone={toneAfterPricing("dark")} track="Co się dzieje, gdy napiszesz">
           <SectionHeading title="Co się dzieje, gdy napiszesz" />
           <Steps steps={afterMessage} />
         </Section>
 
         {/* 9. Opinie */}
-        <Section id="opinie" tone={toneAfterPricing("page")}>
+        <Section id="opinie" tone={toneAfterPricing("page")} track="Opinie">
           <SectionHeading
             eyebrow="Opinie"
             title="Co mówią podopieczni"
@@ -254,7 +268,7 @@ export default function OnlinePage() {
         </Section>
 
         {/* 10. Dla kogo to nie jest */}
-        <Section tone={toneAfterPricing("dark")}>
+        <Section tone={toneAfterPricing("dark")} track="Dla kogo to nie jest">
           <SectionHeading title="Dla kogo to nie jest" />
           <div className="mt-8 grid gap-4 lg:grid-cols-3">
             {notFor.map((item) => (
@@ -267,7 +281,7 @@ export default function OnlinePage() {
         </Section>
 
         {/* 11. Kto po drugiej stronie */}
-        <Section tone={toneAfterPricing("page")}>
+        <Section tone={toneAfterPricing("page")} track="Kto po drugiej stronie">
           <div className="grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
             <Image
               src="/images/omnie/omnie.jpeg"
@@ -303,25 +317,24 @@ export default function OnlinePage() {
         </Section>
 
         {/* 12. FAQ */}
-        <Section id="faq" tone={toneAfterPricing("dark")}>
+        <Section id="faq" tone={toneAfterPricing("dark")} track="FAQ">
           <SectionHeading eyebrow="FAQ" title="Masz pytania?" />
           <Faq items={faq} />
         </Section>
 
         {/* 13. Ostatnie wezwanie */}
-        <Section tone={toneAfterPricing("page")}>
+        <Section tone={toneAfterPricing("page")} track="Ostatnie wezwanie">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-black leading-[1.1] sm:text-4xl">Obserwujesz od dawna i dalej się wahasz?</h2>
+            {/* Zamknięcie wraca do pętli z „Znasz to?” i do „wtorku za 3 miesiące”: dwie drogi, jedna decyzja. */}
+            <h2 className="text-balance text-3xl font-black leading-[1.1] sm:text-4xl">Za 3 miesiące możesz być w tym samym miejscu.</h2>
+            <p className="mt-4 text-balance text-2xl font-black leading-tight text-brand-light sm:text-3xl">
+              Albo wiedzieć, co robić, nawet gdy tydzień się sypie.
+            </p>
             <Prose className="mx-auto mt-6">
-              <p>Rozumiem. Już raz coś nie wyszło i nie chcesz się znowu sparzyć.</p>
-              <p className="font-bold text-white">Napisz. Nic Ci nie wcisnę.</p>
+              <p className="font-bold text-white">Decyzja należy do Ciebie.</p>
             </Prose>
             <div className="mt-8">
-              <DmBlock
-                source="online-final"
-                note={DM_NOTE_QUESTIONS}
-                align="center"
-              />
+              <DmBlock source="online-final" note="" align="center" />
             </div>
           </div>
         </Section>

@@ -7,11 +7,12 @@
 import type { ReactNode } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { StoryVideo, type StoryVideoData } from "./StoryVideo";
 
 /* ---------- Historie ---------- */
 
 /** Kolor akcentu karty historii. Każda historia ma inny, żeby karty się od siebie odróżniały. */
-export type StoryColor = "amber" | "sky" | "emerald" | "violet";
+export type StoryColor = "amber" | "sky" | "emerald" | "violet" | "orange" | "rose";
 
 /** Klasy Tailwinda dla każdego koloru: kółko z inicjałem i podpis pod imieniem. */
 const STORY_COLORS: Record<StoryColor, { avatar: string; tag: string }> = {
@@ -19,6 +20,8 @@ const STORY_COLORS: Record<StoryColor, { avatar: string; tag: string }> = {
   sky: { avatar: "bg-sky-400 text-black", tag: "text-sky-300" },
   emerald: { avatar: "bg-emerald-400 text-black", tag: "text-emerald-300" },
   violet: { avatar: "bg-violet-400 text-black", tag: "text-violet-300" },
+  orange: { avatar: "bg-orange-400 text-black", tag: "text-orange-300" },
+  rose: { avatar: "bg-rose-400 text-black", tag: "text-rose-300" },
 };
 
 /** Dane jednej historii podopiecznego. */
@@ -34,14 +37,22 @@ export type Story = {
   start: string;
   /** Co stało na drodze. */
   obstacles: string;
-  /** Kiedy liczony efekt, np. „po 3 miesiącach” (wyświetla się jako „Efekt · po 3 miesiącach”). */
-  when: string;
-  /** Główny efekt dużymi literami, np. „Talia −6 cm”. */
-  headline: string;
-  /** Szczegóły efektu: [co, wynik], np. ["Hip thrust", "0 → 45 kg"]. */
-  rows: [string, string][];
+  /**
+   * Kiedy liczony efekt, np. „po 3 miesiącach” (wyświetla się jako „Efekt · po 3 miesiącach”).
+   * Opcjonalny: bez `when` i `headline` karta nie pokazuje części „Efekt” (np. gdy współpraca dopiero trwa).
+   */
+  when?: string;
+  /** Główny efekt dużymi literami, np. „Talia −6 cm”. Opcjonalny, jak wyżej. */
+  headline?: string;
+  /** Szczegóły efektu: [co, wynik], np. ["Hip thrust", "0 → 45 kg"]. Pokazują się tylko w kartach bez nagrania. */
+  rows?: [string, string][];
   /** Cytat podopiecznego na dole karty (bez cudzysłowów, dodają się same). */
   quote: string;
+  /**
+   * Opcjonalne nagranie rozmowy. Jeśli jest, w karcie zamiast tabelki z liczbami pokazuje się
+   * miniaturka filmu (zob. components/site/StoryVideo.tsx).
+   */
+  video?: StoryVideoData;
 };
 
 /** Mały szary nagłówek sekcji w karcie, np. „PRZESZKODY”. */
@@ -57,7 +68,7 @@ function CardLabel({ children }: { children: ReactNode }) {
 export function StoryCard({ story }: { story: Story }) {
   const color = STORY_COLORS[story.color];
   return (
-    <article className="flex h-full flex-col rounded-lg border border-white/10 bg-surface p-5 sm:p-6">
+    <article className="relative flex h-full flex-col rounded-lg border border-white/10 bg-surface p-5 sm:p-6">
       <header className="flex items-center gap-4">
         <span
           aria-hidden="true"
@@ -84,11 +95,23 @@ export function StoryCard({ story }: { story: Story }) {
 
       {/* Efekt dosunięty do dołu (mt-auto) */}
       <div className="mt-auto pt-8">
-        <CardLabel>Efekt · {story.when}</CardLabel>
-        <p className="mt-2 text-2xl font-black leading-tight text-white sm:text-3xl">{story.headline}</p>
-        <div className="mt-4 border-t border-white/10">
-          <ResultTable rows={story.rows} />
-        </div>
+        {story.when && story.headline && (
+          <>
+            <CardLabel>Efekt · {story.when}</CardLabel>
+            <p className="mt-2 text-2xl font-black leading-tight text-white sm:text-3xl">{story.headline}</p>
+          </>
+        )}
+        {/* Nagranie (jeśli jest) zastępuje tabelkę z liczbami */}
+        {story.video ? (
+          <StoryVideo video={story.video} person={story.name} />
+        ) : (
+          story.rows &&
+          story.rows.length > 0 && (
+            <div className="mt-4 border-t border-white/10">
+              <ResultTable rows={story.rows} />
+            </div>
+          )
+        )}
         <blockquote className="mt-5 rounded-md bg-white/[0.04] p-4 text-sm leading-6 text-white sm:text-base sm:leading-7">
           „{story.quote}”
         </blockquote>

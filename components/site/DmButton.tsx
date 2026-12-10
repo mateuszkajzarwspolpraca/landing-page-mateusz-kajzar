@@ -3,8 +3,8 @@
 /**
  * Przyciski „Napisz do mnie na Instagramie”.
  *
- * Każde kliknięcie otwiera rozmowę na Instagramie i wysyła do Google Analytics zdarzenie
- * `dm_click` z polem `dm_source`. Dzięki temu w statystykach widać, który przycisk działa najlepiej.
+ * Każde kliknięcie otwiera rozmowę na Instagramie i wysyła do Umami zdarzenie
+ * „Klik DM” z polem `miejsce`. Dzięki temu w statystykach widać, który przycisk działa najlepiej.
  */
 
 import { ArrowRight } from "lucide-react";
@@ -28,7 +28,7 @@ export function DmButton({ source, label = "Napisz do mnie na Instagramie", clas
       href={INSTAGRAM_DM_URL}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => trackEvent("dm_click", { dm_source: source })}
+      onClick={() => trackEvent("Klik DM", { miejsce: source })}
       className={cn(
         "group inline-flex w-full items-center justify-center gap-3 rounded-lg bg-brand px-6 py-4 text-base font-black text-white shadow-[0_18px_60px_rgba(184,34,49,0.28)] transition duration-300 hover:-translate-y-0.5 hover:bg-brand-light sm:w-auto sm:min-w-[320px]",
         className
@@ -48,7 +48,7 @@ type DmBlockProps = {
    * Jeśli jest podane, pod przyciskiem pojawia się „Wpisz „…”.” przed `note`.
    */
   keyword?: string;
-  /** Zdanie pod przyciskiem. Jeśli puste, używany jest tekst domyślny. */
+  /** Zdanie pod przyciskiem. Bez podania: tekst domyślny. Pusty napis "": brak zdania. */
   note?: string;
   /** Wyrównanie: do lewej albo do środka. */
   align?: "left" | "center";
@@ -67,10 +67,13 @@ export function DmBlock({ source, keyword, note, align = "left" }: DmBlockProps)
       className={cn("flex flex-col gap-3", align === "center" ? "items-center text-center" : "items-stretch sm:items-start")}
     >
       <DmButton source={source} />
-      <p className="text-sm leading-6 text-white/70">
-        {keyword && <>Wpisz „{keyword}”. </>}
-        {note ?? "Odpisuję w ciągu 24 godzin. Pogadamy bez ciśnienia, nic Ci nie wcisnę."}
-      </p>
+      {/* note="" = bez zdania pod przyciskiem */}
+      {(keyword || note !== "") && (
+        <p className="text-sm leading-6 text-white/70">
+          {keyword && <>Wpisz „{keyword}”. </>}
+          {note ?? "Odpisuję w ciągu 24 godzin. Pogadamy bez ciśnienia, nic Ci nie wcisnę."}
+        </p>
+      )}
     </div>
   );
 }

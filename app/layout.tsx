@@ -1,13 +1,13 @@
 /**
  * Główny układ (layout) całej strony. Next.js owija nim każdą podstronę.
- * Tu są: domyślne dane SEO, globalne style, ekran ładowania, Google Analytics i baner cookies.
+ * Tu są: domyślne dane SEO, globalne style, ekran ładowania i statystyki (Umami).
  */
 import type { Metadata } from "next";
 
 import "./globals.css";
-import { CookieConsent } from "@/components/site/CookieConsent";
-import { GoogleAnalytics } from "@/components/site/GoogleAnalytics";
 import { PageLoader } from "@/components/site/PageLoader";
+import { SectionTracker } from "@/components/site/SectionTracker";
+import { UmamiAnalytics } from "@/components/site/UmamiAnalytics";
 import { SITE_URL } from "@/lib/site";
 
 /**
@@ -61,11 +61,10 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-page text-white">
         {/* Ekran ładowania z logo */}
         <PageLoader />
-        {/* Statystyki: ładują się dopiero po zgodzie na cookies */}
-        <GoogleAnalytics />
+        {/* Statystyki odwiedzin (bez cookies) i liczenie, ile osób dochodzi do kolejnych sekcji */}
+        <UmamiAnalytics />
+        <SectionTracker />
         {children}
-        {/* Baner zgody na cookies */}
-        <CookieConsent />
       </body>
     </html>
   );

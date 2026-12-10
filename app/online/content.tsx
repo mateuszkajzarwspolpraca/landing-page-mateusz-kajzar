@@ -10,6 +10,7 @@
  */
 import Link from "next/link";
 import type { FaqItem } from "@/components/site/Faq";
+import type { FailureLoopData } from "@/components/site/FailureLoop";
 import type { Fear, Milestone, Story } from "@/components/site/OnlineSections";
 import { FAQ_BASE } from "@/lib/content";
 
@@ -48,9 +49,9 @@ export const stories: Story[] = [
     color: "emerald",
     startLabel: "Przyszła z",
     start: "Chciała wzmocnić ciało do codziennych czynności. Problemy bólowe.",
-    obstacles: "Strach przed siłownią: nie wiedziała, jak ćwiczyć i czy się tam odnajdzie.",
+    obstacles: "Strach przed siłownią: nie wiedziała, jak ćwiczyć i bała się przyjść na siłownię.",
     when: "po 3 miesiącach",
-    headline: "Talia −6 cm",
+    headline: "Talia -6 cm",
     rows: [
       ["Martwy ciąg rumuński", "20 → 37,5 kg"],
       ["Hip thrust", "0 → 45 kg"],
@@ -58,6 +59,12 @@ export const stories: Story[] = [
       ["Plecy", "nie bolą"],
     ],
     quote: "Wcześniej chodziłam taka przykurczona, teraz chodzę wyprostowana.",
+    video: {
+      src: "/videos/maja.mp4",
+      poster: "/images/wywiady/maja.jpg",
+      duration: "0:31",
+      label: "Zobacz rozmowę z Mają",
+    },
   },
   {
     name: "Jeremi",
@@ -75,10 +82,16 @@ export const stories: Story[] = [
       ["Obwód barków", "+6 cm"],
     ],
     quote: "I tak jestem zadowolony, że w ogóle kontynuuję trenowanie.",
+    video: {
+      src: "/videos/jeremi.mp4",
+      poster: "/images/wywiady/jeremi.jpg",
+      duration: "0:40",
+      label: "Zobacz rozmowę z Jeremim",
+    },
   },
   {
     name: "Katalin",
-    tag: "Siła i 1/8 Ironmana",
+    tag: "Pogodzenie treningu z obowiązkami i rodziną",
     color: "amber",
     startLabel: "Przyszła z",
     start: "Budowa zdrowej, sprawnej i silnej sylwetki.",
@@ -101,7 +114,7 @@ export const stories: Story[] = [
     start: "Kontuzja barku, waga blisko setki.",
     obstacles: "Bark wyklucza część ćwiczeń, zajęte lato.",
     when: "po 2 miesiącach",
-    headline: "−2,5 kg",
+    headline: "-2,5 kg na wadze, bark w pełni sprawny",
     rows: [
       ["Martwy ciąg rumuński", "30 → 70 kg"],
       ["Martwy ciąg (trap bar)", "40 → 70 kg"],
@@ -109,10 +122,63 @@ export const stories: Story[] = [
       ["Wyciskanie nad głowę", "bez bólu barku"],
     ],
     quote: "Myślałem, że poczuję bark, ale nie poczułem ani trochę.",
+    video: {
+      src: "/videos/szymon.mp4",
+      poster: "/images/wywiady/szymon.jpg",
+      duration: "0:28",
+      label: "Zobacz rozmowę z Szymonem",
+    },
+  },
+  {
+    name: "Kamil",
+    tag: "Trening dopasowany pod życie",
+    color: "orange",
+    startLabel: "Przyszedł z",
+    start: "Chciał wrócić do regularnych treningów i poprawić sylwetkę oraz kondycję.",
+    obstacles: "Wypalenie po poprzednim planie: długie i intensywne treningi, które negatywnie wpływały na życie codzienne.",
+    when: "po 2 miesiącach",
+    headline: "-4 cm w pasie",
+    rows: [["Waga", "-2kg"]],
+    quote: "Całościowo plan mi się podoba, a różnorodność ćwiczeń jest bardzo przyjemna.",
+    video: {
+      src: "/videos/kamil.mp4",
+      poster: "/images/wywiady/kamil.jpg",
+      duration: "0:52",
+      label: "Zobacz rozmowę z Kamilem",
+    },
+  },
+  {
+    name: "Dominik",
+    tag: "Trening pod Runmageddon",
+    color: "rose",
+    startLabel: "Przyszedł z",
+    start: "Biega i startuje w Runmageddonie. Potrzebował mocniejszych nóg i chwytu.",
+    obstacles: "Miał styczność z siłownią i potrafi trenować, ale potrzebował jasnego planu, który go wzmocni, a nie dodatkowo obciąży.",
+    // Bez części „Efekt” – współpraca jest w trakcie, liczby dojdą później.
+    quote: "Wydaje mi się, że starty będą dużo lepsze niż te poprzednie.",
+    video: {
+      src: "/videos/dominik.mp4",
+      poster: "/images/wywiady/dominik.jpg",
+      duration: "0:38",
+      label: "Zobacz rozmowę z Dominikiem",
+    },
   },
 ];
 
 /** „Jak pracuję”: 3 etapy. */
+/** „Pętla porażki” w sekcji „Znasz to?” (components/site/FailureLoop.tsx). Kafelki idą zygzakiem: lewo, prawo, lewo… */
+export const failureLoop: FailureLoopData = {
+  title: "Cykl życia Twojej motywacji",
+  steps: [
+    { title: "Start", text: "Od poniedziałku zaczynam na serio" },
+    { title: "Pierwszy efekt", text: "Progres z tygodnia na tydzień" },
+    { title: "Przeszkoda", text: "Nadgodziny, choroba dziecka, wyjazd" },
+    { title: "Odpuszczenie", text: "Tyle treningów odpuszczonych, nigdy tego nie nadrobię" },
+    { title: "Łatka", text: "Ja to się chyba do tego nie nadaję" },
+  ],
+  returnLabel: "i znowu od poniedziałku",
+};
+
 export const phases = [
   {
     title: "Wykonujesz",
@@ -217,7 +283,7 @@ export const beliefs = [
 
 /** Zdanie pod przyciskiem DM w hero. */
 export const DM_NOTE_HERO =
-  "Napisz do mnie na Instagramie, aby umówić się na darmową konsultację. Porozmawiamy o Twoim celu i problemach, zobaczysz, jak wygląda prowadzenie, i sprawdzisz, czy to coś dla Ciebie.";
+  "Umówimy się na darmową konsultację. Powiesz, z czym przychodzisz i jakiej pomocy oczekujesz. Zobaczysz, jak wygląda prowadzenie od środka, i zdecydujesz, czy to coś dla Ciebie.";
 
 /** Zdanie pod przyciskiem DM przy cenie i na końcu strony. */
 export const DM_NOTE_QUESTIONS = "Masz dodatkowe pytania? Odezwij się na Instagramie, postaram się pomóc.";

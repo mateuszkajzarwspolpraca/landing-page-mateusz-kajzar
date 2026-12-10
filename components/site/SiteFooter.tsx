@@ -1,14 +1,9 @@
-"use client";
-
 /**
- * Stopka na dole każdej podstrony: kontakt, linki do podstron i dokumentów,
- * przycisk „Ustawienia cookies” (otwiera ponownie baner zgody) i rok.
- * "use client" jest potrzebne, bo przycisk cookies reaguje na kliknięcie.
+ * Stopka na dole każdej podstrony: kontakt, linki do podstron i dokumentów oraz rok.
  */
 
 import Link from "next/link";
 import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_PROFILE_URL } from "@/lib/site";
-import { openConsentSettings } from "@/lib/consent";
 
 export function SiteFooter() {
   return (
@@ -33,9 +28,6 @@ export function SiteFooter() {
           <Link href="/jaworzno" className="hover:text-brand-light">Współpraca Jaworzno</Link>
           <Link href="/regulamin" className="hover:text-brand-light">Regulamin</Link>
           <Link href="/polityka-prywatnosci" className="hover:text-brand-light">Polityka prywatności</Link>
-          <button type="button" onClick={openConsentSettings} className="text-left hover:text-brand-light sm:text-right">
-            Ustawienia cookies
-          </button>
         </nav>
       </div>
       <p className="mx-auto mt-8 max-w-6xl text-xs text-white/40">
