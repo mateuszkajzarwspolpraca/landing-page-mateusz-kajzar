@@ -1,13 +1,11 @@
 "use client";
 
 /**
- * Film z YouTube (np. VSL), który wczytuje się dopiero po kliknięciu.
+ * Film VSL w hero na /online, trzymany bezpośrednio na stronie (plik w public/videos/), bez YouTube.
  *
- * Zanim ktoś kliknie, widać tylko lokalne zdjęcie (poster) z przyciskiem „play”.
- * Dzięki temu:
- * - strona ładuje się szybko (odtwarzacz YouTube waży kilkaset KB),
- * - do Google nic nie trafia, dopóki użytkownik sam nie włączy filmu (RODO).
- * Po kliknięciu wstawiamy odtwarzacz z domeny youtube-nocookie.com, który rusza od razu.
+ * Zanim ktoś kliknie, widać tylko zdjęcie (poster) z przyciskiem „play”, a sam plik wideo NIE jest pobierany.
+ * Dzięki temu strona ładuje się tak samo szybko jak bez filmu.
+ * Po kliknięciu w to samo miejsce wstawiamy odtwarzacz (<video>), który rusza od razu.
  *
  * Kliknięcie wysyła do Umami zdarzenie „Film VSL”.
  */
@@ -19,54 +17,47 @@ import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 type VideoEmbedProps = {
-  /** ID filmu z YouTube: część linku po /shorts/ albo po ?v= (np. "djGXojuZ3FY"). */
-  videoId: string;
-  /** Tytuł filmu dla czytników ekranu i jako podpis odtwarzacza. */
+  /** Plik wideo w public/, np. "/videos/vsl.mp4". */
+  src: string;
+  /** Tytuł filmu dla czytników ekranu. */
   title: string;
   /** Zdjęcie widoczne przed kliknięciem (ścieżka w public/). */
   poster: string;
-  /** Napis na przycisku, np. „Zobacz, jak pracuję”. */
+  /** Napis na dole, np. „Zobacz, jak pracuję”. */
   label?: string;
-  /** Proporcje filmu: pionowy (Shorts) albo poziomy. */
+  /** Proporcje filmu: pionowy (9:16) albo poziomy (16:9). */
   orientation?: "vertical" | "horizontal";
   className?: string;
 };
 
-export function VideoEmbed({
-  videoId,
-  title,
-  poster,
-  label = "Obejrzyj film",
-  orientation = "vertical",
-  className,
-}: VideoEmbedProps) {
-  // false = pokazujemy poster, true = wstawiamy odtwarzacz YouTube.
+export function VideoEmbed({ src, title, poster, label = "Obejrzyj film", orientation = "vertical", className }: VideoEmbedProps) {
+  // false = pokazujemy poster, true = odtwarzacz.
   const [playing, setPlaying] = useState(false);
 
   const start = () => {
-    trackEvent("Film VSL", { film: videoId });
+    trackEvent("Film VSL");
     setPlaying(true);
   };
-
-  // Parametry odtwarzacza: autoplay (rusza od razu po kliknięciu), playsinline (na iPhonie nie otwiera
-  // pełnego ekranu na siłę), rel=0 (na końcu podpowiada tylko Twoje filmy, nie obce).
-  const src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0`;
 
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-lg border border-white/10 bg-page",
+        "relative overflow-hidden rounded-lg border border-white/10 bg-black",
         orientation === "vertical" ? "aspect-[9/16]" : "aspect-video",
         className
       )}
     >
       {playing ? (
-        <iframe
+        // <video> powstaje dopiero teraz, więc dopiero teraz pobiera się plik.
+        // playsInline: na iPhonie film gra w miejscu, a nie otwiera się na siłę na pełnym ekranie.
+        <video
           src={src}
+          poster={poster}
           title={title}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-          className="absolute inset-0 h-full w-full"
+          autoPlay
+          controls
+          playsInline
+          className="absolute inset-0 h-full w-full object-contain"
         />
       ) : (
         <button type="button" onClick={start} className="group absolute inset-0 h-full w-full text-left" aria-label={`Odtwórz film: ${title}`}>

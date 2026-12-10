@@ -55,7 +55,7 @@ components/
     SwipeCarousel.tsx         Zapętlona karuzela do przesuwania palcem.
     StoryVideo.tsx            Nagranie rozmowy w karcie historii (miniaturka → odtwarzacz po kliknięciu).
     ReviewWall.tsx            Ściana opinii z przyciskiem „Zobacz więcej opinii” (/online).
-    VideoEmbed.tsx            Film z YouTube wczytywany dopiero po kliknięciu (VSL na /online).
+    VideoEmbed.tsx            Film VSL w hero /online (plik na stronie), wczytywany dopiero po kliknięciu.
     DmButton.tsx              Przyciski „Napisz do mnie na Instagramie”.
     StickyDm.tsx              Przycisk DM przyklejony do dołu ekranu (telefon).
     SiteHeader.tsx            Górny pasek z menu.
@@ -76,7 +76,7 @@ lib/                          Logika i dane, bez wyglądu.
 
 public/images/                Zdjęcia i logo (adres w kodzie zaczyna się od /images/…).
   images/wywiady/             Miniaturki nagrań rozmów (poziome 16:9).
-public/videos/                Nagrania rozmów z podopiecznymi (MP4, 720p, krótkie fragmenty).
+public/videos/                Film VSL (vsl.mp4) i nagrania rozmów z podopiecznymi (MP4, 720p).
 ```
 
 ## Najczęstsze zmiany
@@ -95,7 +95,7 @@ public/videos/                Nagrania rozmów z podopiecznymi (MP4, 720p, krót
 | Podpis pod imieniem i przycisk Instagrama w górnym pasku | `components/site/SiteHeader.tsx` |
 | Nagranie w karcie historii | pole `video` przy danej osobie w `stories` w `app/online/content.tsx` (plik do `public/videos/`, miniaturka do `public/images/wywiady/`). Bez `video` karta pokazuje tabelkę z liczbami (`rows`). Bez `when` i `headline` karta nie ma części „Efekt” |
 | Historie podopiecznych, obawy, roadmapa | `app/online/content.tsx` (`stories`, `fears`, `roadmap`) |
-| Film VSL (link, zdjęcie przed kliknięciem) | `VSL` w `app/online/content.tsx` |
+| Film VSL (plik, zdjęcie przed kliknięciem) | `VSL` w `app/online/content.tsx`, plik w `public/videos/vsl.mp4` |
 | Tytuł i opis w Google | `metadata` w `page.tsx` danej strony, domyślne w `app/layout.tsx` |
 
 ## Nowa podstrona

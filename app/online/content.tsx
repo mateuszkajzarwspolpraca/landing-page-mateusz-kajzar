@@ -15,11 +15,12 @@ import type { Fear, Milestone, Story } from "@/components/site/OnlineSections";
 import { FAQ_BASE } from "@/lib/content";
 
 /**
- * Film VSL w hero. `videoId` to część linku YouTube po /shorts/ (albo po ?v=).
+ * Film VSL w hero, trzymany na stronie (bez YouTube).
+ * `src` = plik w public/videos/ (MP4, pionowy 720×1280). Nowy film: podmień plik albo wpisz nową nazwę.
  * `poster` = zdjęcie widoczne przed kliknięciem. Najlepiej pionowa klatka z filmu (9:16) w public/images/.
  */
 export const VSL = {
-  videoId: "djGXojuZ3FY",
+  src: "/videos/vsl.mp4",
   title: "Jak wygląda prowadzenie online z Mateuszem",
   poster: "/images/hero/hero-online.jpg",
   label: "Zobacz, jak pracuję",

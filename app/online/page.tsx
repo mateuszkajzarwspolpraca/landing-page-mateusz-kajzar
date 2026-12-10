@@ -78,10 +78,19 @@ export default function OnlinePage() {
           <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
             <div>
               <p className="text-sm font-black uppercase tracking-[0.22em] text-brand-light">Prowadzenie online</p>
-              {/* Nagłówek mówi najpierw o widzu (jego sytuacja), dopiero podtytuł o tym, co dostaje. */}
-              <h1 className="mt-4 text-[1.7rem] font-black leading-[1.15] sm:text-4xl sm:leading-[1.1] lg:text-[2.9rem]">
-                Pracujesz na pełen etat, masz na głowie dom i życie prywatne, a trening znowu{" "}
-                <span className="text-brand-light">odkładasz na jutro?</span>
+              {/*
+                Nagłówek w dwóch poziomach: krótki szary wstęp o sytuacji widza, a pod nim duże, mocne pytanie.
+                Dzięki temu sam tytuł (h1) jest krótki i czyta się go jednym rzutem oka.
+              */}
+              <p className="mt-5 max-w-lg text-lg font-bold leading-snug text-white/55 sm:text-xl">
+                Pracujesz na pełen etat, masz na głowie dom i życie prywatne…
+              </p>
+              {/*
+                Dwie linijki: „A trening znowu” i bordowe „odkładasz na jutro?”, zawsze w jednej linii.
+                Na telefonie wielkość zależy od szerokości ekranu (9.4vw), żeby druga linijka nigdy się nie łamała.
+              */}
+              <h1 className="mt-3 text-[min(2.7rem,9.4vw)] font-black leading-[1.05] tracking-tight sm:text-[3.5rem] lg:text-[3.6rem] xl:text-[4rem]">
+                A trening znowu <span className="block whitespace-nowrap text-brand-light">odkładasz na jutro?</span>
               </h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
                 Ułożę plan pod Twoje życie, a nie odwrotnie. Bez codziennych treningów i bez skomplikowanej diety, do której to Ty
@@ -91,9 +100,9 @@ export default function OnlinePage() {
                 <DmBlock source="online-hero" note={DM_NOTE_HERO} />
               </div>
             </div>
-            {/* Film VSL (pionowy, z YouTube). Wczytuje się dopiero po kliknięciu. */}
+            {/* Film VSL (pionowy, plik na stronie). Wczytuje się dopiero po kliknięciu. */}
             <VideoEmbed
-              videoId={VSL.videoId}
+              src={VSL.src}
               title={VSL.title}
               poster={VSL.poster}
               label={VSL.label}

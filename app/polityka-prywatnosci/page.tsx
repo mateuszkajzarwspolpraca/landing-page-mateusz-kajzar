@@ -119,8 +119,7 @@ export default function PolitykaPrywatnosciPage() {
             Meta Platforms Ireland Ltd. i Meta Platforms, Inc. – Instagram i WhatsApp, jeśli się przez nie kontaktujemy,
           </li>
           <li>
-            Google Ireland Ltd. i Google LLC – poczta e-mail, dokumenty współpracy oraz YouTube (film na stronie wczytuje się
-            dopiero po kliknięciu),
+            Google Ireland Ltd. i Google LLC – poczta e-mail, dokumenty współpracy oraz YouTube (jeśli odwiedzasz mój kanał),
           </li>
           <li>bankowi i operatorowi BLIK – przy płatnościach,</li>
           <li>biuru rachunkowemu – jeśli korzystam z jego usług,</li>
@@ -219,10 +218,9 @@ export default function PolitykaPrywatnosciPage() {
           zapisywania adresu IP.
         </p>
         <p>
-          Film na stronie z prowadzeniem online pochodzi z YouTube. Dopóki go nie klikniesz, widzisz tylko zdjęcie zapisane na
-          mojej stronie i nic nie łączy się z YouTube. Po kliknięciu odtwarzacz wczytuje się z domeny youtube-nocookie.com, a
-          Google może zapisać na Twoim urządzeniu własne pliki i przetwarza dane zgodnie ze swoją polityką prywatności. Podobnie
-          link „Otwórz w Mapach Google” prowadzi do serwisu Google.
+          Filmy na stronie (film w nagłówku i nagrania rozmów z podopiecznymi) są zapisane na moim serwerze i nie łączą się z
+          YouTube ani innymi serwisami. Link „Otwórz w Mapach Google” na stronie o treningach w Jaworznie prowadzi do serwisu
+          Google, który stosuje własne zasady prywatności.
         </p>
         <p>
           Pliki cookies możesz w każdej chwili ograniczyć lub wyłączyć w ustawieniach swojej przeglądarki. Nie wpłynie to na
